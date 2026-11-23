@@ -118,6 +118,9 @@
       setStatus(form, 'pending', 'Enviando sua solicitação…');
       var btn = form.querySelector('[type="submit"]');
       if (btn) { btn.disabled = true; btn.dataset.originalText = btn.textContent; btn.textContent = 'Enviando…'; }
+      // Origem declarada pelo visitante (sem dado pessoal), enviada junto ao evento de lead.
+      var origin = form.querySelector('[name="como_conheceu"]');
+      var channel = origin && origin.value ? origin.value : 'Não informado';
 
       submitLead(form)
         .then(function (r) {
@@ -129,8 +132,8 @@
             setStatus(form, 'ok', 'Recebemos sua solicitação. Nossa equipe entra em contato em breve.');
             form.reset();
             if (window.infolineTrack) {
-              window.infolineTrack('generate_lead', { form_id: form.id || 'contato' });
-              window.infolineTrack('infoline_generate_lead', { form_id: form.id || 'contato' });
+              window.infolineTrack('generate_lead', { form_id: form.id || 'contato', channel: channel });
+              window.infolineTrack('infoline_generate_lead', { form_id: form.id || 'contato', channel: channel });
             }
           }
         })
