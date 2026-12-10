@@ -1,0 +1,123 @@
+<!doctype html>
+<!--
+  Arte do post "IA no Infoline V3.1" (Instagram/Facebook, 1080x1350): Análise por IA e Painel de Atendimento com IA.
+  Para gerar novamente assets/social/infoline-ia-1080x1350.png:
+  "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless --disable-gpu --hide-scrollbars
+    --allow-file-access-from-files --window-size=1080,1350
+    --screenshot=assets/social/infoline-ia-1080x1350.png tools/social/create_infoline_ia.html
+  As telas são as mesmas do exemplo ilustrativo da seção #inteligencia-artificial da home.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face{font-family:"Outfit";src:url("../../assets/fonts/outfit-latin.woff2") format("woff2");font-weight:100 900}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1350px;overflow:hidden}
+  body{
+    position:relative;font-family:"Segoe UI Variable Display","Segoe UI",sans-serif;color:#fff;
+    background:
+      radial-gradient(circle at 92% 6%,rgba(75,221,255,.26),transparent 34%),
+      radial-gradient(circle at 0% 100%,rgba(27,108,205,.34),transparent 40%),
+      linear-gradient(165deg,#061633 0%,#0a2754 48%,#0f3a7a 80%,#123f86 100%);
+  }
+  .arc{position:absolute;border:1.5px solid rgba(128,220,255,.16);border-radius:50%}
+  .a1{width:760px;height:760px;left:640px;top:-330px}
+  .a2{width:560px;height:560px;left:740px;top:-230px}
+  .a3{width:700px;height:700px;left:-430px;top:1000px}
+
+  .wrap{position:absolute;inset:0;padding:66px 70px 0}
+  .brand{display:flex;align-items:center;justify-content:space-between}
+  .wordmark{display:inline-flex;align-items:baseline;font-family:"Outfit",sans-serif;font-weight:500;font-size:58px;letter-spacing:-.03em;line-height:1;color:#fff}
+  .wordmark svg{width:.52em;height:.52em;margin:0 .01em;overflow:visible}
+  .version{padding:10px 22px;border-radius:999px;border:1.5px solid rgba(139,217,242,.4);background:rgba(255,255,255,.07);font-size:22px;font-weight:700;color:#cfeeff;letter-spacing:.04em}
+
+  .pill{display:inline-flex;align-items:center;gap:12px;margin-top:60px;padding:13px 28px;border-radius:999px;border:2px solid rgba(110,200,255,.7);
+    background:rgba(40,120,210,.22);font-size:24px;font-weight:800;color:#7fdcff;letter-spacing:.04em}
+  .pill svg{width:28px;height:28px}
+  h1{margin-top:34px;font-size:76px;line-height:1.08;font-weight:800;letter-spacing:-.025em}
+  h1 em{font-style:normal;color:#5fe0ff}
+  .sub{margin-top:22px;font-size:30px;line-height:1.38;color:#d3e4f8;font-weight:500}
+
+  .cards{position:absolute;left:70px;right:70px;top:640px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .card{height:520px;justify-content:flex-start;border-radius:34px;border:2px solid rgba(110,200,255,.6);background:rgba(18,66,135,.42);padding:30px 28px;display:flex;flex-direction:column;gap:18px}
+  .card-head{display:flex;align-items:center;gap:14px}
+  .ico{flex:none;width:58px;height:58px;border-radius:17px;display:grid;place-items:center;background:#5fdcff;color:#0a2350}
+  .ico svg{width:32px;height:32px}
+  .card-head b{font-size:30px;font-weight:800;line-height:1.12;letter-spacing:-.01em}
+  .card p.desc{font-size:22px;line-height:1.38;color:#c9dbf5;font-weight:500}
+
+  .ask{align-self:flex-end;max-width:90%;padding:13px 18px;border-radius:18px 18px 5px 18px;background:#2f7dfb;font-size:20px;font-weight:600}
+  .answer{padding:16px 18px;border-radius:18px;background:rgba(6,22,51,.55);border:1.5px solid rgba(95,224,255,.45);display:grid;gap:10px}
+  .answer-head{font-size:16px;font-weight:800;letter-spacing:.06em;color:#5fe0ff}
+  .answer-text{font-size:19.5px;line-height:1.4;color:#dce8f8}
+  .answer-text strong{color:#fff}
+  .row{display:flex;align-items:center;gap:10px;font-size:18px;color:#dce8f8}
+  .st{flex:none;padding:5px 12px;border-radius:999px;font-size:15px;font-weight:800}
+  .st.ok{background:#e6f6ee;color:#127a4f}
+  .st.wait{background:#fdf1dc;color:#9a6300}
+  .st.run{background:#eaf1fd;color:#155ec9}
+
+  .queue{display:grid;gap:10px}
+  .q{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border-radius:16px;background:rgba(6,22,51,.45);border:1.5px solid rgba(110,180,255,.28)}
+  .q b{font-size:20px;font-weight:700}
+
+  .note{position:absolute;right:70px;top:1178px;font-size:15px;color:#8fb2de}
+  .foot{position:absolute;left:70px;right:70px;top:1220px;display:flex;align-items:center;justify-content:space-between}
+  .cta{padding:18px 34px;border-radius:999px;background:#5fdcff;color:#0a2350;font-size:29px;font-weight:800}
+  .url{font-size:25px;font-weight:600;color:#e8f2ff}
+</style>
+</head>
+<body>
+  <div class="arc a1"></div><div class="arc a2"></div><div class="arc a3"></div>
+
+  <div class="wrap">
+    <div class="brand">
+      <span class="wordmark">Inf<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20.5" fill="none" stroke="#fff" stroke-width="7"/><path d="M-100 56C-40 58.8 1.5 53.6 32.39 26.56A3.5 3.5 0 0 0 27.61 21.44C-1.5 50.4 -40 57.2 -100 56Z" fill="#49d6ff" stroke="#0a2754" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/></svg>line</span>
+      <span class="version">SISTEMA V3.1</span>
+    </div>
+    <div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M10 3.5l1.6 4.4 4.4 1.6-4.4 1.6L10 15.5l-1.6-4.4L4 9.5l4.4-1.6z"/><path d="M17.5 13.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>NOVIDADE NO INFOLINE</div>
+    <h1>Inteligência artificial<br><em>dentro do seu ERP.</em></h1>
+    <p class="sub">Dois novos recursos para decidir mais rápido<br>e atender melhor os seus clientes.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-head">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M10 3.5l1.6 4.4 4.4 1.6-4.4 1.6L10 15.5l-1.6-4.4L4 9.5l4.4-1.6z"/><path d="M17.5 13.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>
+        <b>Análise<br>por IA</b>
+      </div>
+      <p class="desc">Os números da empresa explicados em linguagem simples.</p>
+      <div class="ask">Como foram as vendas do mês?</div>
+      <div class="answer">
+        <span class="answer-head">RESUMO DA IA</span>
+        <span class="answer-text">Faturamento <strong>8% acima</strong> do mês anterior.</span>
+        <span class="row"><span class="st ok">Alta</span>Ticket médio subiu no Sul</span>
+        <span class="row"><span class="st wait">Atenção</span>3 clientes sem pedido</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4v-4A1.5 1.5 0 0 1 4 14.5z"/><path d="M8 8.5h8M8 12h5"/></svg></span>
+        <b>Painel de Atendimento com IA</b>
+      </div>
+      <p class="desc">Todos os atendimentos em um só painel.</p>
+      <div class="queue">
+        <div class="q"><b>Prazo de entrega</b><span class="st run">Em andamento</span></div>
+        <div class="q"><b>2ª via de boleto</b><span class="st ok">Resolvido</span></div>
+      </div>
+      <div class="answer">
+        <span class="answer-head">SUGESTÃO DA IA</span>
+        <span class="answer-text">“Seu pedido foi faturado hoje e chega na quinta-feira.”</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">Imagem ilustrativa. Nenhum dado real é exibido.</div>
+  <div class="foot">
+    <div class="cta">Agende uma demonstração</div>
+    <div class="url">infolinesystems.com.br</div>
+  </div>
+</body>
+</html>
