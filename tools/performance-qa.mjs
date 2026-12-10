@@ -45,8 +45,8 @@ for (const page of pages) {
   if (new Set(scripts.map((script) => script.src)).size !== scripts.length) failures.push(`${page}: script duplicado`);
   const head = html.match(/<head>([\s\S]*?)<\/head>/i)?.[1] || '';
   if (/<script\s+src=/i.test(head)) failures.push(`${page}: script externo bloqueante dentro do head`);
-  const loadedCss = styles.reduce((sum, path) => sum + statSync(join(ROOT, path)).size, 0);
-  const loadedJs = scripts.reduce((sum, script) => sum + statSync(join(ROOT, script.src)).size, 0);
+  const loadedCss = styles.reduce((sum, path) => sum + statSync(join(ROOT, path.split('?')[0])).size, 0);
+  const loadedJs = scripts.reduce((sum, script) => sum + statSync(join(ROOT, script.src.split('?')[0])).size, 0);
   if (loadedCss > maxLoadedCss.bytes) maxLoadedCss = { page, bytes: loadedCss };
   if (loadedJs > maxLoadedJs.bytes) maxLoadedJs = { page, bytes: loadedJs };
 }
